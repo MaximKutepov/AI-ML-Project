@@ -59,3 +59,7 @@ rf_model = RandomForestClassifier(
     random_state=42
 )
 
+# B3: Train Model:
+rf_model.fit(X_train, y_train)
+
+
