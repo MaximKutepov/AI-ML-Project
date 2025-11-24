@@ -1,8 +1,13 @@
 import pandas as pd
 import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
 
 # Load dataset
 data = pd.read_csv("raw_data/Telco-Customer-Churn.csv")
+
+
+# B1: Prepocess Data
 
 # Handle TotalCharges (convert to float, drop missing)
 data["TotalCharges"] = data["TotalCharges"].replace(" ", np.nan).astype(float)
@@ -34,3 +39,23 @@ data = pd.get_dummies(data, columns=multi_cat_cols, drop_first=True)
 #print(data.head())
 
 data.to_csv("processed_data/preprocessed_telco_rf.csv", index=False)
+
+# B2: Build AI/ML Algorithm
+
+# Load preprocessed dataset
+data = pd.read_csv("processed_data/preprocessed_telco_rf.csv")
+
+# Separate features and target
+X = data.drop(columns=["Churn"])
+y = data["Churn"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+rf_model = RandomForestClassifier(
+    n_estimators=100,        # number of trees
+    max_depth=None,          # unlimited depth
+    random_state=42
+)
+
