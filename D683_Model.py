@@ -2,6 +2,7 @@ import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
 # Load dataset
 data = pd.read_csv("raw_data/Telco-Customer-Churn.csv")
@@ -61,5 +62,16 @@ rf_model = RandomForestClassifier(
 
 # B3: Train Model:
 rf_model.fit(X_train, y_train)
+
+#B4: Evaluate Model:
+
+# Predictions on test set
+y_pred = rf_model.predict(X_test)
+
+# Metrics
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("\nClassification Report:\n", classification_report(y_test, y_pred))
+print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
+
 
 
